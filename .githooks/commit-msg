@@ -1,0 +1,33 @@
+#!/usr/bin/env sh
+
+MSG_FILE="$1"
+FIRST_LINE=$(head -n 1 "$MSG_FILE")
+
+# Allow auto-generated merge and revert messages
+if echo "$FIRST_LINE" | grep -Eq '^(Merge|Revert )'; then
+  exit 0
+fi
+
+# Conventional Commit pattern:
+# type(scope?): subject
+# Examples:
+# feat: add audit command
+# fix(hooks): handle merge commits
+PATTERN='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?: .{1,100}$'
+
+if ! echo "$FIRST_LINE" | grep -Eq "$PATTERN"; then
+  echo "[commit-msg] Blocked: invalid commit message format."
+  echo ""
+  echo "Expected: type(scope?): subject"
+  echo "Allowed types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert"
+  echo ""
+  echo "Examples:"
+  echo "  feat: add early audit smoke workflow"
+  echo "  fix(hooks): validate commit message format"
+  echo "  docs(agents): add handoff template"
+  echo ""
+  echo "Your message: $FIRST_LINE"
+  exit 1
+fi
+
+exit 0

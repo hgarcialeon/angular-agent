@@ -1,0 +1,113 @@
+<main class="page">
+  <section class="card" aria-labelledby="characters-title">
+    <header class="header">
+      <h1 id="characters-title" data-testid="characters-page-title">{{ i18n.t('characters.title') }}</h1>
+      <p>{{ i18n.t('characters.subtitle') }}</p>
+    </header>
+
+    <app-filters-bar
+      [formAriaLabel]="i18n.t('filters.formAria')"
+      [searchTerm]="searchTerm()"
+      [selectedStatus]="selectedStatus()"
+      [selectedGender]="selectedGender()"
+      [statusOptions]="localizedStatusOptions()"
+      [genderOptions]="localizedGenderOptions()"
+      [searchLabel]="i18n.t('filters.search')"
+      [searchPlaceholder]="i18n.t('filters.searchPlaceholder')"
+      [searchAriaLabel]="i18n.t('filters.searchAria')"
+      [statusLabel]="i18n.t('filters.status')"
+      [statusAriaLabel]="i18n.t('filters.statusAria')"
+      [genderLabel]="i18n.t('filters.gender')"
+      [genderAriaLabel]="i18n.t('filters.genderAria')"
+      (searchTermChange)="onSearchChange($event)"
+      (statusChange)="onStatusChange($event)"
+      (genderChange)="onGenderChange($event)"
+    />
+
+    @if (errorMessage()) {
+      <p class="error" role="alert">{{ errorMessage() }}</p>
+    }
+
+    @if (isLoading()) {
+      <p class="loading" aria-live="polite">{{ i18n.t('characters.loading') }}</p>
+    }
+
+    <app-table-shell
+      [caption]="i18n.t('characters.tableCaption')"
+      [isLoading]="isLoading()"
+      [isEmpty]="tableRows().length === 0"
+      [emptyColspan]="6"
+      [emptyMessage]="i18n.t('characters.empty')"
+    >
+      <tr table-head class="table-header-row">
+        <th scope="col" class="table-head-cell">{{ i18n.t('characters.column.name') }}</th>
+        <th scope="col" class="table-head-cell">{{ i18n.t('characters.column.status') }}</th>
+        <th scope="col" class="table-head-cell">{{ i18n.t('characters.column.species') }}</th>
+        <th scope="col" class="table-head-cell">{{ i18n.t('characters.column.gender') }}</th>
+        <th scope="col" class="table-head-cell">{{ i18n.t('characters.column.origin') }}</th>
+        <th scope="col" class="table-head-cell">{{ i18n.t('characters.column.action') }}</th>
+      </tr>
+
+      <ng-container table-body>
+        @for (row of tableRows(); track row.id; let index = $index) {
+          <tr class="table-body-row" [class.table-row-even]="index % 2 === 1">
+            <td class="table-body-cell">{{ row.name }}</td>
+            <td class="table-body-cell">
+              <span
+                data-testid="status-icon"
+                class="status-icon"
+                [attr.aria-label]="row.statusLabel"
+                [title]="row.statusLabel"
+              >
+                {{ row.statusIcon }}
+              </span>
+            </td>
+            <td class="table-body-cell">{{ row.species }}</td>
+            <td class="table-body-cell">{{ row.gender }}</td>
+            <td class="table-body-cell">{{ row.originName }}</td>
+            <td class="table-body-cell">
+              @if (row.actionType) {
+                <button
+                  type="button"
+                  data-testid="action-button"
+                  class="action-button"
+                  (click)="goToActionPage(row.actionPath)"
+                  [attr.aria-label]="actionLabel(row.actionType) + ' - ' + row.name"
+                >
+                  {{ actionLabel(row.actionType) }}
+                </button>
+              } @else {
+                <span class="empty-action" aria-hidden="true">—</span>
+              }
+            </td>
+          </tr>
+        }
+      </ng-container>
+    </app-table-shell>
+
+    <footer class="pagination" [attr.aria-label]="i18n.t('characters.pagination')">
+      <p>{{ rowRangeText() }}</p>
+      <div class="controls">
+        <button
+          type="button"
+          data-testid="previous-page"
+          (click)="goToPreviousPage()"
+          [disabled]="!hasPrevPage() || isLoading()"
+        >
+          {{ i18n.t('characters.previous') }}
+        </button>
+        <span data-testid="page-indicator"
+          >{{ i18n.t('characters.page') }} {{ currentPage() }} / {{ totalPages() }}</span
+        >
+        <button
+          type="button"
+          data-testid="next-page"
+          (click)="goToNextPage()"
+          [disabled]="!hasNextPage() || isLoading()"
+        >
+          {{ i18n.t('characters.next') }}
+        </button>
+      </div>
+    </footer>
+  </section>
+</main>

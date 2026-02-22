@@ -1,0 +1,6 @@
+<header class="header">
+  <h1 [id]="headingId()" data-testid="action-title">{{ title() }}</h1>
+  @if (description()) {
+    <p>{{ description() }}</p>
+  }
+</header>

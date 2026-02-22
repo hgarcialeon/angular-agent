@@ -1,0 +1,17 @@
+# Default owner for the repository
+* @heribertogarcia
+
+# Angular architecture ownership
+/src/app/features/ @heribertogarcia
+/src/app/shared/ui/ @heribertogarcia
+/src/app/core/ @heribertogarcia
+/src/app/layouts/ @heribertogarcia
+
+# Testing ownership
+/e2e/ @heribertogarcia
+/playwright.config.ts @heribertogarcia
+
+# Automation and governance
+/.github/workflows/ @heribertogarcia
+/.githooks/ @heribertogarcia
+/docs/ @heribertogarcia

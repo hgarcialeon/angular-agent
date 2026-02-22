@@ -1,0 +1,34 @@
+<main class="shell">
+  <aside class="sidebar" aria-label="Main navigation">
+    <h1>{{ i18n.t('shell.title') }}</h1>
+
+    <label class="language-control">
+      <span>{{ i18n.t('shell.language.label') }}</span>
+      <select
+        data-testid="language-selector"
+        [value]="i18n.language()"
+        (change)="onLanguageChange($event)"
+      >
+        @for (lang of languageOptions; track lang) {
+          <option [value]="lang">{{ lang.toUpperCase() }}</option>
+        }
+      </select>
+    </label>
+
+    <nav>
+      <a routerLink="/characters" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: false }">
+        {{ i18n.t('shell.nav.characters') }}
+      </a>
+      <a routerLink="/orders" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        {{ i18n.t('shell.nav.orders') }}
+      </a>
+      <a routerLink="/analytics" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        {{ i18n.t('shell.nav.analytics') }}
+      </a>
+    </nav>
+  </aside>
+
+  <section class="content">
+    <router-outlet />
+  </section>
+</main>

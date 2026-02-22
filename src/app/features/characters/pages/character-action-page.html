@@ -1,0 +1,26 @@
+<main class="page">
+  <app-data-card>
+    <app-page-header
+      headingId="action-title"
+      [title]="actionTitle()"
+      [description]="actionDescription()"
+    />
+
+    <a class="back-link" routerLink="/characters" data-testid="back-to-table">{{ i18n.t('action.back') }}</a>
+
+    @if (isLoading()) {
+      <p class="loading" aria-live="polite">{{ i18n.t('action.loading') }}</p>
+    }
+
+    @if (errorMessage()) {
+      <p class="error" role="alert">{{ errorMessage() }}</p>
+    }
+
+    @if (selectedCharacter(); as character) {
+      <section class="detail" aria-label="Detalle del personaje" data-testid="action-character-detail">
+        <h2 data-testid="action-character-name">{{ character.name }}</h2>
+        <app-key-value-list [items]="detailItems()" />
+      </section>
+    }
+  </app-data-card>
+</main>

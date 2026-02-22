@@ -1,0 +1,17 @@
+<div class="table-wrap" [attr.aria-busy]="isLoading()" data-testid="table-wrap">
+  <table data-testid="characters-table">
+    <caption class="sr-only">{{ caption() }}</caption>
+    <thead>
+      <ng-content select="[table-head]"></ng-content>
+    </thead>
+    <tbody data-testid="table-body">
+      @if (isEmpty() && !isLoading()) {
+        <tr>
+          <td [attr.colspan]="emptyColspan()" class="empty">{{ emptyMessage() }}</td>
+        </tr>
+      } @else {
+        <ng-content select="[table-body]"></ng-content>
+      }
+    </tbody>
+  </table>
+</div>

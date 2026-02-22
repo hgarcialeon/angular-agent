@@ -1,0 +1,41 @@
+<form class="filters" [attr.aria-label]="formAriaLabel()" (submit)="$event.preventDefault()">
+  <label class="field">
+    <span>{{ searchLabel() }}</span>
+    <input
+      data-testid="search-input"
+      type="search"
+      [value]="searchTerm()"
+      (input)="onSearchInput($event)"
+      [placeholder]="searchPlaceholder()"
+      [attr.aria-label]="searchAriaLabel()"
+    />
+  </label>
+
+  <label class="field">
+    <span>{{ statusLabel() }}</span>
+    <select
+      data-testid="status-filter"
+      [value]="selectedStatus()"
+      (change)="onStatusSelect($event)"
+      [attr.aria-label]="statusAriaLabel()"
+    >
+      @for (status of statusOptions(); track status.value) {
+        <option [value]="status.value">{{ status.label }}</option>
+      }
+    </select>
+  </label>
+
+  <label class="field">
+    <span>{{ genderLabel() }}</span>
+    <select
+      data-testid="gender-filter"
+      [value]="selectedGender()"
+      (change)="onGenderSelect($event)"
+      [attr.aria-label]="genderAriaLabel()"
+    >
+      @for (gender of genderOptions(); track gender.value) {
+        <option [value]="gender.value">{{ gender.label }}</option>
+      }
+    </select>
+  </label>
+</form>

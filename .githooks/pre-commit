@@ -1,0 +1,13 @@
+#!/usr/bin/env sh
+
+echo "[pre-commit] Running typecheck audit..."
+yarn audit:typecheck
+RESULT=$?
+
+if [ $RESULT -ne 0 ]; then
+  echo "[pre-commit] Blocked: typecheck audit failed."
+  exit $RESULT
+fi
+
+echo "[pre-commit] Passed."
+exit 0
