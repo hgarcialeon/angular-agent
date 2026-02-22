@@ -28,7 +28,7 @@ test.describe('Character directory table', () => {
     const femaleActionButton = page
       .locator('tbody tr td:nth-child(6) [data-testid="action-button"]')
       .first();
-    await expect(femaleActionButton).toContainText('Vamos al spa');
+    await expect(femaleActionButton).toContainText('Ir al spa');
 
     await searchInput.fill('');
     await page.getByTestId('status-filter').selectOption('all');
