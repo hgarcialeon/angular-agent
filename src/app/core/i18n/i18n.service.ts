@@ -50,7 +50,7 @@ const TRANSLATIONS: Record<Language, Dictionary> = {
     'action.loading': 'Cargando información del personaje...',
 
     'action.label.food': 'Pedir comida',
-    'action.label.spa': 'Vamos al spa',
+    'action.label.spa': 'Ir al spa',
 
     'details.status': 'Estado',
     'details.species': 'Especie',
